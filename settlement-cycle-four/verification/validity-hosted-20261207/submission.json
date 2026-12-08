@@ -1,0 +1,18 @@
+{
+  "siteId": "d425445d-4980-49be-8ab2-12e7527ba281",
+  "releaseMode": "season-four-validity-compatibility",
+  "sourceCommit": "0310a8878fcf43d8001e26c8d26d1a2e9d1d7bc0",
+  "sourceTree": "82ec09d836dce382105e23d599bf1c39757779a5",
+  "candidateEvidenceSha256": "f5b1c5591722b6064efe764d5a449c9c7b6aeacf4a8c2f468420cb4fea2617eb",
+  "archiveSha256": "b2db4f7eb8d3ec4a5a166c62de0bc4ae0a722cb065a39c9c6c9e832dcc3e4d30",
+  "archiveBytes": 48428107,
+  "requestedAt": "2026-12-08T03:27:11.343424+00:00",
+  "previousPublishedDeployId": "6afcb3bc4af33f3c8870bb81",
+  "originalPublishedDeployId": "6abe81174b61a8e3dd53b333",
+  "submissionAttempted": true,
+  "responseReceived": true,
+  "ciEvidenceSha256": "ae84a858b2e2cba08524b540c2c951087e03dc224be01cb3e25725e21ee3949f",
+  "responseHttpStatus": 200,
+  "deployId": "6b1779117714d4fb49692adf",
+  "buildId": "6b1779107714d4fb49692add"
+}

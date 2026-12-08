@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "mainnetVerified": true,
+    "refreshVerified": true,
+    "overflow": false,
+    "pageErrors": [],
+    "mockWalletConnections": 1,
+    "realWalletConnections": 0,
+    "readinessSimulationPassed": true,
+    "signatures": 0,
+    "transactions": 0
+  },
+  {
+    "width": 390,
+    "mainnetVerified": true,
+    "refreshVerified": true,
+    "overflow": false,
+    "pageErrors": [],
+    "mockWalletConnections": 1,
+    "realWalletConnections": 0,
+    "readinessSimulationPassed": true,
+    "signatures": 0,
+    "transactions": 0
+  }
+]
