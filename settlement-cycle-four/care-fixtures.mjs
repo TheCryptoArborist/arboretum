@@ -52,8 +52,8 @@ async function caseFixture(action, inputs, proof, cycle, planting, fields, gasMo
   transaction.setGasOwner(EXPECTED.sender); transaction.setGasBudget(50000000); transaction.setGasPrice(100);
   if (gasMode === 'coin') transaction.setGasPayment([{ objectId: GAS_ID, version: '100', digest: D }]);
   else {
-    transaction.setGasPayment([]); transaction.setExpiration({ ValidDuring: { minEpoch: 1300, maxEpoch: 1301,
-      minTimestamp: null, maxTimestamp: null, chain: EXPECTED.genesisDigest, nonce: { plant: 101, water: 102, claim: 103 }[action] } });
+    transaction.setGasPayment([]); transaction.setExpiration({ [options.validity ? 'Validity' : 'ValidDuring']: { minEpoch: 1300, maxEpoch: 1301,
+      minTimestamp: null, maxTimestamp: null, chain: EXPECTED.genesisDigest, nonce: { plant: 101, water: 102, claim: 103 }[action], ...(options.validity ? { allowedProposers: { epoch: 1300, proposers: [2, 4, 89] } } : {}) } });
   }
   const bytes = toBase64(await transaction.build()), digest = await transaction.getDigest();
   const version = Math.max(state.registry.version, inputs.data.clock.version,
@@ -143,7 +143,7 @@ async function caseFixture(action, inputs, proof, cycle, planting, fields, gasMo
 export async function createCareFixtures(options = {}) {
   const gasMode = options.gasMode ?? 'coin', growthPoints = options.growthPoints ?? '24';
   if (!['coin', 'address'].includes(gasMode) || !['10', '24'].includes(growthPoints)) throw new Error('Invalid synthetic care fixture options.');
-  const rollover = await createRolloverFixtures({ gasMode, ...(options.nowMs === undefined ? {} : { nowMs: options.nowMs }) });
+  const rollover = await createRolloverFixtures({ gasMode, validity: options.validity, ...(options.nowMs === undefined ? {} : { nowMs: options.nowMs }) });
   const cycle = rollover.receipt, proof = clone(rollover.proof), now = rollover.now + 10000;
   const input = careLiveInput(rollover.confirmation, now), snapshot = await inspectState(input, proof, { nowMs: now });
   const plant = await caseFixture('plant', input, proof, cycle, null, initialFields(snapshot), gasMode, now, options);

@@ -41,8 +41,8 @@ export async function createRolloverFixtures(options = {}) {
   if (gasMode === 'coin') tx.setGasPayment([{ objectId: GAS_ID, version: '100', digest: state.adminCap.digest }]);
   else {
     tx.setGasPayment([]);
-    tx.setExpiration({ ValidDuring: { minEpoch: template.epoch.epochId, maxEpoch: template.epoch.epochId + 1,
-      minTimestamp: null, maxTimestamp: null, chain: EXPECTED.genesisDigest, nonce: 123 } });
+    tx.setExpiration({ [options.validity ? 'Validity' : 'ValidDuring']: { minEpoch: template.epoch.epochId, maxEpoch: template.epoch.epochId + 1,
+      minTimestamp: null, maxTimestamp: null, chain: EXPECTED.genesisDigest, nonce: 123, ...(options.validity ? { allowedProposers: { epoch: template.epoch.epochId, proposers: [2, 4, 89] } } : {}) } });
   }
   const bytes = toBase64(await tx.build()), digest = await tx.getDigest();
   const version = Math.max(state.registry.version, state.adminCap.version, inputs.data.clock.version) + 1;

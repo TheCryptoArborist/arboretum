@@ -154,8 +154,8 @@ export function seedIdentity(object) {
 
 // The proof binds the existing setup/upgrade and the exact immutable Season 3
 // claim. Current authority and live objects are checked independently below.
-const proofDefinition = parse(SETUP_PROOF_QUERY).definitions[0];
-const priorClaimField = structuredClone(parse(CLAIM_CONFIRM_QUERY).definitions[0].selectionSet.selections.find(x => x.name.value === 'transaction'));
+const proofDefinition = parse(SETUP_PROOF_QUERY, { noLocation: true }).definitions[0];
+const priorClaimField = structuredClone(parse(CLAIM_CONFIRM_QUERY, { noLocation: true }).definitions[0].selectionSet.selections.find(x => x.name.value === 'transaction'));
 priorClaimField.alias = { kind: 'Name', value: 'priorClaimTransaction' };
 priorClaimField.arguments[0].value = { kind: 'StringValue', value: EXPECTED.previousClaimDigest, block: false };
 proofDefinition.name.value = 'FourthSeasonProof';
@@ -166,7 +166,7 @@ export const PROOF_QUERY = stripIgnoredCharacters(print(proofDefinition));
 // for its exact current object avoids enumerating this owner's 1,077 NFTs on
 // every freshness check. Type and owner are independently verified below.
 function scopedQuery(query, includeRuntimeEffects = false) {
-  const definition = structuredClone(parse(query).definitions[0]);
+  const definition = structuredClone(parse(query, { noLocation: true }).definitions[0]);
   definition.name.value = definition.name.value.replace('OwnerPlant', 'OwnerCycle');
   const field = definition.selectionSet.selections.find(x => x.alias?.value === 'ownedNFTs');
   const selectionSet = field.selectionSet.selections.find(x => x.name.value === 'nodes').selectionSet;
@@ -351,21 +351,30 @@ export async function assertWalletPacket(transaction, packet, expectedTransactio
 }
 export function validateExpiration(data, effects, actual) {
   const expiry = data.expiration, kind = expiry?.$kind, epoch = uint(effects.epoch?.epochId);
-  if (kind === 'ValidDuring') {
-    const v = expiry.ValidDuring, min = uint(v.minEpoch), max = uint(v.maxEpoch);
+  if (kind === 'ValidDuring' || kind === 'Validity') {
+    const v = expiry[kind], min = uint(v.minEpoch), max = uint(v.maxEpoch);
     requireThat(max === min + 1n && (actual ? min <= epoch && epoch <= max : min === epoch), 'Invalid mainnet expiration window.');
-    same(v.chain, EXPECTED.genesisDigest, 'Wrong expiration chain.'); same(v.minTimestamp, null); same(v.maxTimestamp, null);
+    same(v.chain, EXPECTED.genesisDigest, 'Wrong expiration chain.');
+    if (kind === 'Validity' && v.allowedProposers !== null) {
+      const allowed = v.allowedProposers;
+      requireThat(uint(allowed.epoch) === min, 'Proposer restriction uses a different epoch.');
+      requireThat(Array.isArray(allowed.proposers) && allowed.proposers.length > 0 &&
+        allowed.proposers.every((index, i, indices) => Number.isInteger(index) && index >= 0 && index <= 0xffffffff &&
+          (i === 0 || index > indices[i - 1])), 'Invalid allowed proposer indices.');
+      if (actual) requireThat(epoch === min, 'Proposer restriction expired before execution.');
+    }
+    same(v.minTimestamp, null); same(v.maxTimestamp, null);
     requireThat(Number.isInteger(v.nonce) && v.nonce >= 0 && v.nonce <= 0xffffffff, 'Invalid transaction nonce.');
   } else if (actual && kind === 'Epoch') requireThat(uint(expiry.Epoch) >= epoch, 'The confirmed transaction expired before execution.');
   else requireThat(expiry === null || kind === 'None', 'Unexpected transaction expiration.');
 }
 function virtualGasReference(payment, index, data) {
   if (uint(payment.version) !== 0n) return false;
-  requireThat(index === 0 && data.expiration?.$kind === 'ValidDuring', 'A virtual gas reservation must be first and mainnet-bound.');
+  requireThat(index === 0 && ['ValidDuring', 'Validity'].includes(data.expiration?.$kind), 'A virtual gas reservation must be first and mainnet-bound.');
   const bytes = fromBase58(payment.digest);
   requireThat(bytes.length === 32 && bytes.slice(12).every(x => x === 0xac), 'Invalid virtual gas reservation digest.');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  requireThat(view.getBigUint64(0, true) > 0n && BigInt(view.getUint32(8, true)) === uint(data.expiration.ValidDuring.minEpoch), 'Invalid gas reservation amount or epoch.');
+  requireThat(view.getBigUint64(0, true) > 0n && BigInt(view.getUint32(8, true)) === uint(data.expiration[data.expiration.$kind].minEpoch), 'Invalid gas reservation amount or epoch.');
   const accumulator = deriveDynamicFieldID('0x' + '0'.repeat(61) + 'acc',
     TypeTagSerializer.parseFromStr('0x2::accumulator::Key<0x2::balance::Balance<0x2::sui::SUI>>'), bcs.Address.serialize(EXPECTED.sender).toBytes());
   const ownerId = fromHex(accumulator.slice(2)), chain = fromBase58(EXPECTED.genesisDigest);
@@ -385,7 +394,7 @@ export async function resolvedTransaction(effects, packet, actual = null, { excl
   const budget = uint(data.gasData.budget); requireThat(budget > 0n && uint(data.gasData.price) > 0n, 'Invalid gas budget or price.');
   validateExpiration(data, effects, Boolean(actual));
   const payments = data.gasData.payment; requireThat(Array.isArray(payments), 'Missing gas-payment inventory.');
-  if (!payments.length) requireThat(data.expiration?.$kind === 'ValidDuring', 'Address-balance gas requires mainnet-bound expiration.');
+  if (!payments.length) requireThat(['ValidDuring', 'Validity'].includes(data.expiration?.$kind), 'Address-balance gas requires mainnet-bound expiration.');
   requireThat(new Set(payments.map(x => address(x.objectId))).size === payments.length, 'Duplicate gas references.');
   requireThat(!payments.some(x => [EXPECTED.registryId, EXPECTED.adminCapId, EXPECTED.clockId, ...excludeIds].includes(x.objectId)), 'A protocol object cannot be a gas coin.');
   const reservations = payments.filter((x, index) => virtualGasReference(x, index, data));

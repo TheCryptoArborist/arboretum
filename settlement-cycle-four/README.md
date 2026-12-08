@@ -49,3 +49,30 @@ synthetic transaction tests are not evidence of actual Season 4 execution.
 Current Mysten skills README, frontend-apps, accessing-data, ptbs, sui-sdks,
 and their relevant frontend, GraphQL, and transaction references were read
 before implementation. Netlify deployment guidance was also consulted.
+
+
+## December 7 SDK compatibility update
+
+The mainnet readiness response now uses transaction expiration `Validity` (BCS
+variant 3), including epoch-scoped proposer restrictions. The original root SDK
+2.19.0 cannot decode that format. Season 4 installs its own locked SDK 3.1.1;
+root dependencies and all historical page bundles remain unchanged. Run
+`npm ci --prefix settlement-cycle-four --ignore-scripts --no-audit --no-fund`
+before the Season 4 tests. The protected build also installs this lockfile.
+
+Validation retains the exact transaction bytes and digest, sender, gas ownership,
+command equality, mainnet chain digest, two-epoch expiry, nonce and timestamp
+checks. Proposer indices must be nonempty, sorted, unique unsigned integers and
+bound to the expiration epoch; a confirmed restricted transaction must execute
+in that epoch. Legacy `ValidDuring` receipts remain supported. GraphQL query
+construction omits source locations before cloning its AST.
+
+`verification/validity-20261207` contains public observations and an **unsigned
+simulation**, not a Season 4 transaction receipt. The regression suite also
+validates synthetic planting at 10 GP, watering to 24, receipt recovery and claim
+using the new format. Only the owner can complete the real wallet test.
+
+Use `validity-release.py` with a fresh external journal for this compatibility
+release. It requires exact-source push and PR CI success and preserves all 111
+other runtime assets, existing backend functions, production configuration and
+root dependency files. Never reuse the original publication journal.

@@ -1,5 +1,6 @@
 // Build the focused Season 4 owner watering test; preserve the completed test pages.
 import assert from 'node:assert/strict';
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -19,6 +20,9 @@ export async function buildSeasonFour() {
   assertReviewBuild();
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'node_modules/@mysten/sui/package.json'))).version, '2.19.0');
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'node_modules/@mysten/dapp-kit-core/package.json'))).version, '1.6.1');
+  // Keep the archived pages on their exact original dependency graph.
+  execSync('npm ci --ignore-scripts --no-audit --no-fund', { cwd: input, stdio: 'pipe' });
+  assert.equal(JSON.parse(fs.readFileSync(path.join(input, 'node_modules/@mysten/sui/package.json'))).version, '3.1.1');
   fs.mkdirSync(output, { recursive: true });
   for (const name of ['index.html', 'admin.css']) fs.copyFileSync(path.join(input, name), path.join(output, name));
   await build({ entryPoints: [path.join(input, 'admin.mjs')], outfile: path.join(output, 'admin.mjs'),
@@ -57,6 +61,14 @@ export function verifySeasonFourPreservation(allFiles) {
   }
   assert.equal(sha(fs.readFileSync(path.join(root, 'netlify.toml'))), candidate.sourceConfigSha256,
     'The source deployment configuration changed.');
+  const publishedRaw = fs.readFileSync(path.join(input, 'verification/hosted/candidate.json'));
+  assert.equal(sha(publishedRaw), '3a42ee3e4a375d4c490d1d8c0e1b784e1bd82dafa8aa9e21f8f40791056d4ee4');
+  const published = JSON.parse(publishedRaw);
+  assert.equal(published.applicationFiles.length, 112);
+  for (const item of published.applicationFiles) {
+    if (item.path !== 'admin/season-four/admin.mjs')
+      assert.equal(sha(fs.readFileSync(path.join(root, 'dist', item.path))), item.sha256, 'Compatibility update changed another asset: ' + item.path);
+  }
   return { baselineDeployId: '6af36b1211851adcba7aa254', existingApplicationFilesPreserved: 109,
     changedApplicationFiles: [], addedRuntimeFiles: SEASON_FOUR_FILES, completeApplicationFileCount: 112 };
 }
