@@ -45,6 +45,7 @@ jobs:
           node --test --test-isolation=none settlement-cycle-three/*.test.mjs | tee settlement-review-results/focused-owner-cycle.txt
           node --test --test-isolation=none settlement-cycle-four/*.test.mjs | tee settlement-review-results/season-four.txt
           node --test settlement-integration/garden/*.test.mjs | tee settlement-review-results/garden-recovery.txt
+          node --test settlement-cycle-four/controlled-player/*.test.mjs | tee settlement-review-results/controlled-player.txt
           python3 -m unittest discover -s settlement-cycle-four -p 'test_*.py' -v 2>&1 | tee settlement-review-results/season-four-release.txt
           python3 -m unittest discover -s settlement-cycle-three -p 'test_*.py' -v 2>&1 | tee settlement-review-results/focused-cycle-release.txt
           node --test --test-isolation=none --test-reporter=tap scripts/test-tester-return.mjs | tee settlement-review-results/tester-return.txt
@@ -73,6 +74,14 @@ jobs:
           cp -r ../garden-player-results settlement-review-results/garden-player
           cp ../garden-integration-build.json settlement-review-results/garden-build.json
           cp -r ../garden-browser-results settlement-review-results/garden-browser
+      - name: Verify the controlled Garden cycle without real signatures
+        shell: bash
+        run: |
+          set -euo pipefail
+          node settlement-cycle-four/controlled-player/build.mjs | tee settlement-review-results/controlled-player-build.txt
+          node settlement-cycle-four/controlled-player/browser-fixtures.mjs
+          python3 settlement-cycle-four/controlled-player/browser.py | tee settlement-review-results/controlled-player-browser.txt
+          cp -r ../controlled-player-browser-results settlement-review-results/controlled-player-browser
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

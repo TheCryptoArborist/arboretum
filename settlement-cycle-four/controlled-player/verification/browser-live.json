@@ -1,0 +1,18 @@
+[
+  {
+    "width": 1440,
+    "mode": "live-read-only",
+    "passed": true,
+    "realSignatures": 0,
+    "realTransactions": 0,
+    "pageErrors": []
+  },
+  {
+    "width": 390,
+    "mode": "live-read-only",
+    "passed": true,
+    "realSignatures": 0,
+    "realTransactions": 0,
+    "pageErrors": []
+  }
+]
