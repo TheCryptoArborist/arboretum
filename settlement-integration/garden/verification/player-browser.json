@@ -1,0 +1,24 @@
+[
+  {
+    "width": 1440,
+    "connect": true,
+    "reload": true,
+    "rewards": true,
+    "switchToEmptyAccount": true,
+    "offlineClearsData": true,
+    "disconnectClearsData": true,
+    "signatureRequests": 0,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "connect": true,
+    "reload": true,
+    "rewards": true,
+    "switchToEmptyAccount": true,
+    "offlineClearsData": true,
+    "disconnectClearsData": true,
+    "signatureRequests": 0,
+    "errors": []
+  }
+]

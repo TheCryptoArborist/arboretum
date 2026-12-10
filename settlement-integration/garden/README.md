@@ -24,6 +24,9 @@ gameplay or production inventory, change contracts, or replace the live website.
 
 ## Scope and next boundary
 
+The subsequent [player wallet connection review](PLAYER-REVIEW.md) adds a separate
+account-aware local page. This owner page retains its original scope and checks.
+
 The adapters intentionally retain the Season 4 owner's identity and exact test
 Registry. The interface labels that owner independently of any connected wallet.
 It is **not an ordinary-player or multi-Seed implementation**, a production price

@@ -68,6 +68,9 @@ jobs:
           python3 -m pip install playwright==1.65.0
           python3 -m playwright install --with-deps chromium
           python3 settlement-integration/garden/browser.py | tee settlement-review-results/garden-browser.txt
+          node settlement-integration/garden/build-player.mjs | tee settlement-review-results/player-build.txt
+          python3 settlement-integration/garden/player-browser.py | tee settlement-review-results/player-browser.txt
+          cp -r ../garden-player-results settlement-review-results/garden-player
           cp ../garden-integration-build.json settlement-review-results/garden-build.json
           cp -r ../garden-browser-results settlement-review-results/garden-browser
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
