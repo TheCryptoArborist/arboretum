@@ -69,14 +69,14 @@ try:
                 assert panel.locator('.gj-receipts a').count() == (3 if scenario == 'watered' else 4)
                 panel.locator('summary').click()
                 page.evaluate("scrollTo({top:0,behavior:'instant'})")
-                page.screenshot(path=str(OUTPUT / f'{scenario}-garden-{width}.png'), full_page=True)
+                page.screenshot(path=str(OUTPUT / f'{scenario}-garden-{width}.png'), full_page=True, animations='disabled')
                 page.reload()
                 panel.get_by_text(expected, exact=True).wait_for(timeout=60000)
                 page.locator(('.mobile-quick-nav' if width < 600 else '#nav-links') + ' a[href="#rewards-sec"]').click()
                 assert page.locator('#settlement-rewards').get_by_text(expected, exact=True).is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.evaluate("scrollTo({top:0,behavior:'instant'})")
-                page.screenshot(path=str(OUTPUT / f'{scenario}-rewards-{width}.png'), full_page=True)
+                page.screenshot(path=str(OUTPUT / f'{scenario}-rewards-{width}.png'), full_page=True, animations='disabled')
                 assert page.locator('[data-review-disabled="true"]:visible').count() == 0
                 if not live:
                     fail_reads[0] = True

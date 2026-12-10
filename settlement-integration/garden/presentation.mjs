@@ -7,7 +7,7 @@ function formatMist(value) {
 export const OWNER_PAGE = 'https://www.treegrow.xyz/admin/season-four/';
 const LABELS = { rollover: 'Season started', plant: 'Seed planted', water: 'Watered to 24 GP', claim: 'Reward claimed' };
 const time = value => value ? new Date(Number(value)).toLocaleString('en-US', {
-  timeZone: 'America/Chicago', dateStyle: 'medium', timeStyle: 'medium' }) + ' Â· Central' : 'Not set yet';
+  timeZone: 'America/Chicago', dateStyle: 'medium', timeStyle: 'medium' }) + ' · Central' : 'Not set yet';
 
 export function journeyPresentation(journey) {
   const { care, receipts, state, owner } = journey;
@@ -21,7 +21,7 @@ export function journeyPresentation(journey) {
     'plant-ready': ['Ready to plant', 'Plant your test Seed, then save its watering reminder.', 'Review planting'],
     'waiting-water': ['Your Seed is growing', 'Return when watering opens. No wallet approval is needed now.', null],
     'water-ready': ['Time to water', 'Your first watering can grow this Seed from 10 to 24 GP.', 'Review watering'],
-    'watered': ['Watering complete Â· 24 GP', 'Your 24 GP are recorded on Sui. Return after the growing cutoff to claim.', null],
+    'watered': ['Watering complete · 24 GP', 'Your 24 GP are recorded on Sui. Return after the growing cutoff to claim.', null],
     'claim-ready': ['Your reward is ready', 'Review the reward and network fee before approving your claim.', 'Review claim'],
     'claimed': ['Season complete', 'Your reward has been paid. No further wallet action is needed.', null],
     'expired': ['Claim window closed', 'The deadline has passed. Your recorded receipts remain available below.', null],
@@ -33,7 +33,7 @@ export function journeyPresentation(journey) {
   return { phase, title, description, owner, steps, next,
     nextHref: next ? OWNER_PAGE : null,
     points: `${points} GP${claimed ? ' claimed' : ''}`,
-    pointsNote: claimed ? 'Claimed points are preserved in your receipt; the Seedâ€™s spendable GP are now zero.' : 'Verified from the current Seed state.',
+    pointsNote: claimed ? 'Claimed points are preserved in your receipt; the current Seed GP reset to zero after processing.' : 'Verified from the current Seed state.',
     rewardLabel: claimed ? 'Reward paid' : phase === 'claim-ready' ? 'Available reward' : 'Current reward estimate',
     reward: claimed ? formatMist(receipts.claim.rewardMist) : care?.rewardMist != null ? formatMist(care.rewardMist) : 'Not available yet',
     fee: claimed ? formatMist(receipts.claim.gasEstimateMist) : null,
