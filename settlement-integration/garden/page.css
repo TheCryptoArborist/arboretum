@@ -1,0 +1,24 @@
+/* Scoped to the isolated Garden review; reuse the original game's palette. */
+html[data-review-protocol="settlement"] #garden-sec > #sr-registry { display:block!important; }
+[data-garden-journey] { background:linear-gradient(135deg,rgba(7,29,24,.96),rgba(12,15,29,.97)); border:1px solid #61ffca40; border-radius:18px; padding:clamp(1rem,3vw,1.8rem); margin:1rem 0; color:#e2f9ec; }
+.gj-heading { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; }
+.gj-heading h3 { font-size:clamp(1.4rem,4vw,2rem); margin:.5rem 0; line-height:1.2; }
+.gj-heading p { color:#c1d5cd; font-size:.85rem; max-width:650px; line-height:1.7; }
+.gj-kicker { color:#ffd86f; font-size:.65rem; font-weight:700; letter-spacing:.12em; }
+.gj-owner { font-size:.65rem; overflow-wrap:anywhere; color:#a7b8b3; margin:1rem 0; }
+.gj-steps { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:1.3rem 0; }
+.gj-steps li { border:1px solid #a7b8b333; border-radius:10px; padding:.8rem; }
+.gj-steps strong,.gj-steps span { display:block; font-size:.72rem; line-height:1.7; }
+.gj-steps span { color:#a7b8b3; }.gj-steps .gj-done { background:#61ffca0b; border-color:#61ffca55; }.gj-done span { color:#80efc6; }
+.gj-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1.5rem 0 .75rem; }
+.gj-metrics dt,.gj-times dt { font-size:.7rem; color:#a7b8b3; margin-bottom:.4rem; }
+.gj-metrics dd { margin:0; font-size:clamp(1.2rem,3vw,1.8rem); font-weight:700; color:#d9ffa9; }
+.gj-note { font-size:.72rem; color:#b8c9c2; line-height:1.8; margin:.7rem 0; }
+.gj-times { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; border-top:1px solid #a7b8b333; padding-top:1.1rem; margin:1.2rem 0; }
+.gj-times dd { margin:0; font-size:.78rem; line-height:1.7; }
+.gj-receipts { border-top:1px solid #a7b8b333; padding-top:1rem; font-size:.8rem; }
+.gj-receipts summary { cursor:pointer; color:#cfaff3; }.gj-receipts>div { margin:1rem 0; }
+.gj-receipts code { display:block; overflow-wrap:anywhere; white-space:normal; font-size:.7rem; margin:.3rem 0; }
+.gj-receipts a { color:#80efc6; }.gj-heading button { flex-shrink:0; }
+[data-garden-journey][data-state="unavailable"] { border-color:#ffbb6b66; }
+@media(max-width:600px) { .gj-heading { flex-direction:column; }.gj-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }.gj-metrics,.gj-times { grid-template-columns:1fr; }.gj-metrics>div { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }.gj-heading button { min-height:44px; width:100%; } }

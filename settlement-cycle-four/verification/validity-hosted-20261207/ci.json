@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "0310a8878fcf43d8001e26c8d26d1a2e9d1d7bc0",
+  "sourceTree": "82ec09d836dce382105e23d599bf1c39757779a5",
+  "requiredCI": [
+    {
+      "id": 47978634449,
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "headSha": "0310a8878fcf43d8001e26c8d26d1a2e9d1d7bc0",
+      "name": "Settlement app integration review",
+      "path": ".github/workflows/settlement-integration.yml",
+      "url": "https://github.com/TheCryptoArborist/arboretum/actions/runs/47978634449"
+    },
+    {
+      "id": 47978625753,
+      "event": "push",
+      "conclusion": "success",
+      "status": "completed",
+      "headSha": "0310a8878fcf43d8001e26c8d26d1a2e9d1d7bc0",
+      "name": "Settlement app integration review",
+      "path": ".github/workflows/settlement-integration.yml",
+      "url": "https://github.com/TheCryptoArborist/arboretum/actions/runs/47978625753"
+    }
+  ]
+}

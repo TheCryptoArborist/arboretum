@@ -1,0 +1,18 @@
+[
+  {
+    "width": 1440,
+    "mode": "synthetic-full-cycle",
+    "passed": true,
+    "realSignatures": 0,
+    "realTransactions": 0,
+    "pageErrors": []
+  },
+  {
+    "width": 390,
+    "mode": "synthetic-full-cycle",
+    "passed": true,
+    "realSignatures": 0,
+    "realTransactions": 0,
+    "pageErrors": []
+  }
+]
