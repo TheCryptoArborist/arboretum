@@ -1,0 +1,58 @@
+[
+  {
+    "scenario": "claimed",
+    "width": 1440,
+    "coldRecovery": true,
+    "refreshRetainsGP": "24 GP claimed",
+    "reward": "0.007 SUI",
+    "noDigestEntry": true,
+    "errors": [],
+    "overflow": false,
+    "failedReadClearsMetrics": true,
+    "walletConnections": 0,
+    "signatures": 0,
+    "submittedTransactions": 0
+  },
+  {
+    "scenario": "claimed",
+    "width": 390,
+    "coldRecovery": true,
+    "refreshRetainsGP": "24 GP claimed",
+    "reward": "0.007 SUI",
+    "noDigestEntry": true,
+    "errors": [],
+    "overflow": false,
+    "failedReadClearsMetrics": true,
+    "walletConnections": 0,
+    "signatures": 0,
+    "submittedTransactions": 0
+  },
+  {
+    "scenario": "watered",
+    "width": 1440,
+    "coldRecovery": true,
+    "refreshRetainsGP": "24 GP",
+    "reward": "0.007 SUI",
+    "noDigestEntry": true,
+    "errors": [],
+    "overflow": false,
+    "failedReadClearsMetrics": true,
+    "walletConnections": 0,
+    "signatures": 0,
+    "submittedTransactions": 0
+  },
+  {
+    "scenario": "watered",
+    "width": 390,
+    "coldRecovery": true,
+    "refreshRetainsGP": "24 GP",
+    "reward": "0.007 SUI",
+    "noDigestEntry": true,
+    "errors": [],
+    "overflow": false,
+    "failedReadClearsMetrics": true,
+    "walletConnections": 0,
+    "signatures": 0,
+    "submittedTransactions": 0
+  }
+]

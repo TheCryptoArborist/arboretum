@@ -44,6 +44,7 @@ jobs:
           python3 -m unittest discover -s settlement-cycle -p 'test_*.py' -v 2>&1 | tee settlement-review-results/cycle-release.txt
           node --test --test-isolation=none settlement-cycle-three/*.test.mjs | tee settlement-review-results/focused-owner-cycle.txt
           node --test --test-isolation=none settlement-cycle-four/*.test.mjs | tee settlement-review-results/season-four.txt
+          node --test settlement-integration/garden/*.test.mjs | tee settlement-review-results/garden-recovery.txt
           python3 -m unittest discover -s settlement-cycle-four -p 'test_*.py' -v 2>&1 | tee settlement-review-results/season-four-release.txt
           python3 -m unittest discover -s settlement-cycle-three -p 'test_*.py' -v 2>&1 | tee settlement-review-results/focused-cycle-release.txt
           node --test --test-isolation=none --test-reporter=tap scripts/test-tester-return.mjs | tee settlement-review-results/tester-return.txt
@@ -59,6 +60,16 @@ jobs:
           git diff --exit-code -- index.html wallet.js garden.js sui-sdk.bundle.js netlify contract/sources/arboretum.move contract-payout/source/settlement.move
           git rev-parse HEAD > settlement-review-results/source-sha.txt
           tar -czf settlement-review-results/review-dist.tar.gz dist
+      - name: Verify the isolated Garden integration and refresh recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          node settlement-integration/garden/build.mjs | tee settlement-review-results/garden-build.txt
+          python3 -m pip install playwright==1.65.0
+          python3 -m playwright install --with-deps chromium
+          python3 settlement-integration/garden/browser.py | tee settlement-review-results/garden-browser.txt
+          cp ../garden-integration-build.json settlement-review-results/garden-build.json
+          cp -r ../garden-browser-results settlement-review-results/garden-browser
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
