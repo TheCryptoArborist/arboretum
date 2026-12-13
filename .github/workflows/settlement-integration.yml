@@ -82,6 +82,14 @@ jobs:
           node settlement-cycle-four/controlled-player/browser-fixtures.mjs
           python3 settlement-cycle-four/controlled-player/browser.py | tee settlement-review-results/controlled-player-browser.txt
           cp -r ../controlled-player-browser-results settlement-review-results/controlled-player-browser
+      - name: Verify Season 6 recovery and calendar alerts
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test settlement-cycle-four/season-six/*.test.mjs | tee settlement-review-results/season-six.txt
+          node settlement-cycle-four/season-six/build.mjs
+          node settlement-cycle-four/season-six/browser-fixtures.mjs
+          python3 settlement-cycle-four/season-six/browser.py | tee settlement-review-results/season-six-browser.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
