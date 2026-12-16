@@ -8,7 +8,7 @@ export function fresh(time, now = Date.now()) {
   requireThat(Number.isSafeInteger(time) && now - time <= 120000 && time - now <= 15000, 'Network data is stale. Refresh to check your wallet again.');
 }
 export const RECEIPT_QUERY = `query PlayerReceipt($digest:String!){transaction(digest:$digest){digest effects{status checkpoint{sequenceNumber}}}}`;
-export function createPlayerReader({ reader = createReader(), now = Date.now } = {}) {
+export function createPlayerReader({ reader = createReader(), now = Date.now, batchReceipts = false } = {}) {
   return async function readPlayer(address) {
     const owner = canonicalAddress(address);
     requireThat(owner, 'Choose a valid Sui account.');
@@ -36,6 +36,18 @@ export function createPlayerReader({ reader = createReader(), now = Date.now } =
       processed ? reader.events(routeType(PLAYER_ROUTE, 'RewardEntitlementProcessed'), 2000, snap.checkpoint) : [],
     ]);
     const confirmed = new Map();
+    if (batchReceipts) {
+      const digests = [...new Set(events.filter(e => canonicalAddress(e.parsedJson?.owner) === owner &&
+        seen.has(e.parsedJson?.seed_id)).map(e => e.digest))];
+      for (let offset = 0; offset < digests.length; offset += 12) {
+        const batch = digests.slice(offset, offset + 12);
+        const params = batch.map((_, i) => '$d' + i + ':String!').join(',');
+        const fields = batch.map((_, i) => 'r' + i + ':transaction(digest:$d' + i + '){digest effects{status checkpoint{sequenceNumber}}}').join(' ');
+        const result = await reader.query('query PlayerReceipts(' + params + '){' + fields + '}',
+          Object.fromEntries(batch.map((digest, i) => ['d' + i, digest])));
+        batch.forEach((digest, i) => confirmed.set(digest, { transaction: result['r' + i] }));
+      }
+    }
     const rows = [];
     for (const seed of seeds) {
       const fields = moveFields(seed), seasonId = u64(fields.season_id);
@@ -60,7 +72,7 @@ export function createPlayerReader({ reader = createReader(), now = Date.now } =
     }
     fresh(snap.nowMs, now());
     rows.sort((a, b) => BigInt(a.seasonId) > BigInt(b.seasonId) ? -1 : BigInt(a.seasonId) < BigInt(b.seasonId) ? 1 : a.id.localeCompare(b.id));
-    return { owner, checkpoint: snap.checkpoint, nowMs: snap.nowMs, season, rows };
+    return { owner, checkpoint: snap.checkpoint, nowMs: snap.nowMs, season, rows, plantingIndex: canonicalAddress(moveFields(snap.registry).planted_saplings?.id) };
   };
 }
 

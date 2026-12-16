@@ -1,4 +1,38 @@
-# Ordinary-player wallet connection review
+# Player preview after Season 6
+
+Open /player-review.html in the local Garden preview. Public play stays closed.
+The preview supports account sharing and disconnection. Never approve a signature
+or payment to use it. No owner action links are included.
+
+My Garden shows the current season and directly held NFTrees, 20 per page.
+Select a tree to read the Registry planting index at the same checkpoint.
+A matching ID means the tree has already been used in that season, even after
+transfer. An unused tree does not guarantee eligibility. Custodied assets
+are outside this view. Rewards shows all Seed receipts for the selected wallet.
+Totals include only verified payments before gas. Practice is independent of
+wallet data and saves only the sample step in session storage.
+
+## Evidence and limits
+
+The December 16, 2026 public replay in fixtures/player-six.json covers checkpoint
+356712217, six paid receipts, 88 claimed GP and 0.042 SUI gross. An independent
+read at 356713027 checked an unused tree and the actual Season 6 planted tree.
+Browser tests cover desktop and mobile, a simulated empty second wallet,
+declined connection, recovery, account isolation, two NFT pages, practice reload
+and offline clearing. The older four-season fixture remains in use by unit tests.
+Run the commands below under Verification for the current suite.
+
+Before opening gameplay, verify a separate real non-admin account, including
+switching back to the owner and disconnecting. A full separate-player transaction
+cycle still requires approval. Review the intended collection policy before
+launch. The generic NFTree argument in contract-payout/source/settlement.move
+(plant_seed_with_nftree) only requires key and the function does not check the
+collection type. Client filtering cannot enforce NFTree exclusivity. Review
+the deployed package and the production inventory boundary with the owner.
+The archive and event reads still have a 2,000-item safety limit. Scope/index
+these reads before scaling beyond the controlled population.
+
+## Earlier connection review
 
 This next boundary replaces the fixed owner identity with the selected Wallet
 Standard account, using the installed dApp Kit Core 1.6.1 and SDK 2.19.0. It is
