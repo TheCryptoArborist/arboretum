@@ -1,0 +1,30 @@
+[
+  {
+    "scenario": "live",
+    "width": 1440,
+    "coldRecovery": true,
+    "refreshRetainsGP": "24 GP claimed",
+    "reward": "0.007 SUI",
+    "noDigestEntry": true,
+    "errors": [],
+    "overflow": false,
+    "failedReadClearsMetrics": false,
+    "walletConnections": 0,
+    "signatures": 0,
+    "submittedTransactions": 0
+  },
+  {
+    "scenario": "live",
+    "width": 390,
+    "coldRecovery": true,
+    "refreshRetainsGP": "24 GP claimed",
+    "reward": "0.007 SUI",
+    "noDigestEntry": true,
+    "errors": [],
+    "overflow": false,
+    "failedReadClearsMetrics": false,
+    "walletConnections": 0,
+    "signatures": 0,
+    "submittedTransactions": 0
+  }
+]

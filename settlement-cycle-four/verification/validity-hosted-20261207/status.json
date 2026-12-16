@@ -1,0 +1,15 @@
+{
+  "id": "6b1779117714d4fb49692adf",
+  "site_id": "d425445d-4980-49be-8ab2-12e7527ba281",
+  "build_id": "6b1779107714d4fb49692add",
+  "state": "ready",
+  "context": "production",
+  "title": "Add focused Season 4 owner watering test \u00b7 0310a8878fcf",
+  "created_at": "2026-12-08T03:27:13.170Z",
+  "published_at": "2026-12-08T03:27:30.209Z",
+  "error_message": null,
+  "deploy_source": "api",
+  "has_source_zip": true,
+  "edge_functions_present": true,
+  "function_schedules": []
+}

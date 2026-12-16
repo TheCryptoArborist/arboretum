@@ -1,0 +1,14 @@
+{
+  "ownerReviewOnly": true,
+  "publicGameplayEnabled": false,
+  "walletSignatures": false,
+  "productionFilesChanged": 0,
+  "existingAssetsPreserved": 112,
+  "newReviewFiles": [
+    "garden-review.html",
+    "garden-journey.mjs",
+    "garden-journey.css"
+  ],
+  "output": "C:\\Users\\peter\\Documents\\Codex\\2026-11-17\\continue-arboretum-in-thecryptoarborist-arboretum-from\\work\\garden-integration-preview",
+  "sourceBaseline": "0310a8878fcf43d8001e26c8d26d1a2e9d1d7bc0"
+}
